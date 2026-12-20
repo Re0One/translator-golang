@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="CourseWork.MainController"
+            prefWidth="1100" prefHeight="700"
+            style="-fx-background-color: #f3f5f9;">
+
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #ffffff; -fx-border-color: #dce2ec; -fx-border-width: 0 0 1 0;">
+            <padding>
+                <Insets top="12" right="14" bottom="10" left="14"/>
+            </padding>
+
+            <Label text="Транслятор (LR-разбор)"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button text="Открыть" onAction="#openFile"
+                        style="-fx-background-color: #e9eef5; -fx-text-fill: #1f2937; -fx-font-size: 13px; -fx-padding: 6 14; -fx-background-radius: 5;"/>
+
+                <MenuButton text="Примеры"
+                            style="-fx-background-color: #e9eef5; -fx-text-fill: #1f2937; -fx-font-size: 13px; -fx-padding: 2 8; -fx-background-radius: 5;">
+                    <items>
+                        <MenuItem text="Эталонный пример (for, :=, #)" onAction="#loadExampleDefault"/>
+                        <MenuItem text="Объявления var и арифметика" onAction="#loadExampleArithmetic"/>
+                        <MenuItem text="Полный цикл for (init; cond; step)" onAction="#loadExampleFullFor"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem text="Ошибка: пропущен func" onAction="#loadExampleErrNoFunc"/>
+                        <MenuItem text="Ошибка: пропущен разделитель #" onAction="#loadExampleErrNoHash"/>
+                        <MenuItem text="Ошибка: лексическая (@)" onAction="#loadExampleErrLex"/>
+                    </items>
+                </MenuButton>
+
+                <Button text="Очистить" onAction="#clearAll"
+                        style="-fx-background-color: #e9eef5; -fx-text-fill: #1f2937; -fx-font-size: 13px; -fx-padding: 6 14; -fx-background-radius: 5;"/>
+
+                <Button text="Лексика" onAction="#runLexer"
+                        style="-fx-background-color: #dbeafe; -fx-text-fill: #1e3a8a; -fx-font-size: 13px; -fx-padding: 6 14; -fx-background-radius: 5;"/>
+
+                <Button text="Грамматика (LR)" onAction="#showGrammar"
+                        style="-fx-background-color: #e0e7ff; -fx-text-fill: #312e81; -fx-font-size: 13px; -fx-padding: 6 14; -fx-background-radius: 5;"/>
+
+                <Button text="СТАРТ" onAction="#runAll"
+                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 6 18; -fx-background-radius: 5;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="statusLabel" text="Готов"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #475569;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.48" style="-fx-background-color: transparent;">
+            <padding>
+                <Insets top="10" right="12" bottom="8" left="12"/>
+            </padding>
+
+            <VBox spacing="6">
+                <Label text="Исходный код:" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                <TextArea fx:id="codeArea" VBox.vgrow="ALWAYS"
+                          style="-fx-font-family: 'Consolas'; -fx-font-size: 13px; -fx-control-inner-background: #ffffff;"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Результат:" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                <TextArea fx:id="outputArea" editable="false" VBox.vgrow="ALWAYS"
+                          style="-fx-font-family: 'Consolas'; -fx-font-size: 13px; -fx-control-inner-background: #fcfdff;"/>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-background-color: #ffffff; -fx-border-color: #dce2ec; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets top="6" right="14" bottom="6" left="14"/>
+            </padding>
+            <Label fx:id="tokensCountLabel" text="Токенов: 0"
+                   style="-fx-font-size: 12px; -fx-text-fill: #475569;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="© 2026 Курсовая: Транслятор LR"
+                   style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

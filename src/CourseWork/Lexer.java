@@ -31,8 +31,6 @@ public class Lexer {
         SINGLE_DELIMITERS.put('}', TokenType.RBRACE);
         SINGLE_DELIMITERS.put(',', TokenType.COMMA);
         SINGLE_DELIMITERS.put(';', TokenType.SEMICOLON);
-        SINGLE_DELIMITERS.put('#', TokenType.HASH);
-        SINGLE_DELIMITERS.put('$', TokenType.DOLLAR);
         SINGLE_DELIMITERS.put('+', TokenType.PLUS);
         SINGLE_DELIMITERS.put('-', TokenType.MINUS);
         SINGLE_DELIMITERS.put('*', TokenType.STAR);
@@ -70,7 +68,6 @@ public class Lexer {
                 continue;
             }
 
-            // Двухсимвольные операторы
             if (c == ':' && peek(1) == '=') {
                 addToken(TokenType.ASSIGN_SHORT, ":=", 2);
                 continue;
@@ -111,11 +108,44 @@ public class Lexer {
             advance();
         }
 
-        // Автоматически добавляем маркер конца программы '$', если он не указан в файле
+        insertAutoHashes();
+
         if (tokens.isEmpty() || tokens.get(tokens.size() - 1).getType() != TokenType.DOLLAR) {
             tokens.add(new Token(TokenType.DOLLAR, "$", line, column, null));
         }
         tokens.add(new Token(TokenType.EOF, "EOF", line, column, null));
+    }
+
+    private void insertAutoHashes() {
+        List<Token> result = new ArrayList<>();
+        for (int i = 0; i < tokens.size(); i++) {
+            Token curr = tokens.get(i);
+            result.add(curr);
+
+            if (i + 1 < tokens.size()) {
+                Token next = tokens.get(i + 1);
+                if (next.getLine() > curr.getLine()
+                        && canEndStatement(curr.getType())
+                        && next.getType() != TokenType.RBRACE
+                        && next.getType() != TokenType.HASH
+                        && next.getType() != TokenType.DOLLAR
+                        && next.getType() != TokenType.EOF) {
+                    result.add(new Token(TokenType.HASH, "#", curr.getLine(), curr.getColumn() + 1, null));
+                }
+            }
+        }
+        tokens.clear();
+        tokens.addAll(result);
+    }
+
+    private boolean canEndStatement(TokenType type) {
+        return type == TokenType.IDENTIFIER
+                || type == TokenType.NUMBER_LITERAL
+                || type == TokenType.KEYWORD_INT
+                || type == TokenType.RPAR
+                || type == TokenType.INC
+                || type == TokenType.DEC
+                || type == TokenType.RBRACE;
     }
 
     private char peek(int offset) {

@@ -26,12 +26,12 @@
                 <MenuButton text="Примеры"
                             style="-fx-background-color: #e9eef5; -fx-text-fill: #1f2937; -fx-font-size: 13px; -fx-padding: 2 8; -fx-background-radius: 5;">
                     <items>
-                        <MenuItem text="Эталонный пример (for, :=, #)" onAction="#loadExampleDefault"/>
+                        <MenuItem text="Эталонный пример (for, :=)" onAction="#loadExampleDefault"/>
                         <MenuItem text="Объявления var и арифметика" onAction="#loadExampleArithmetic"/>
                         <MenuItem text="Полный цикл for (init; cond; step)" onAction="#loadExampleFullFor"/>
                         <SeparatorMenuItem/>
-                        <MenuItem text="Ошибка: пропущен func" onAction="#loadExampleErrNoFunc"/>
-                        <MenuItem text="Ошибка: пропущен разделитель #" onAction="#loadExampleErrNoHash"/>
+                        <MenuItem text="Ошибка: синтаксическая (пропущен func)" onAction="#loadExampleErrNoFunc"/>
+                        <MenuItem text="Ошибка: семантика (необъявленная переменная)" onAction="#loadExampleErrNoHash"/>
                         <MenuItem text="Ошибка: лексическая (@)" onAction="#loadExampleErrLex"/>
                     </items>
                 </MenuButton>
@@ -85,7 +85,7 @@
             <Label fx:id="tokensCountLabel" text="Токенов: 0"
                    style="-fx-font-size: 12px; -fx-text-fill: #475569;"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label text="© 2026 Курсовая: Транслятор LR"
+            <Label text="Курсовая работа: Транслятор LR"
                    style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
         </HBox>
     </bottom>

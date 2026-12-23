@@ -103,6 +103,7 @@ public class MainController {
                 <выраж>       ::= <выраж> + <терм> | <выраж> - <терм> | <терм>
                 <терм>        ::= <терм> * <множ> | <терм> / <множ> | <множ>
                 <множ>        ::= <операнд> | ( <выраж> )
+                Примечание: символы # и $ подставляются лексером автоматически.
                 """);
         setStatus("Грамматика (LR)", "#312e81");
     }
@@ -155,12 +156,6 @@ public class MainController {
         sb.append(String.join("\n", sem.getLog()));
         outputArea.setText(sb.toString());
         setStatus("УСПЕХ: LR + семантика", "#16a34a");
-
-        outputArea.setText(sb.toString());
-    }
-
-    private Token getCurrentOrLast(List<Token> tokens) {
-        return tokens.isEmpty() ? null : tokens.get(tokens.size() - 1);
     }
 
     private void setStatus(String text, String colorHex) {
@@ -168,27 +163,29 @@ public class MainController {
         statusLabel.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: " + colorHex + ";");
     }
 
+    // --- Успешные программы ---
+
     @FXML
     private void loadExampleDefault() {
         codeArea.setText("""
                 func main() {
-                    sum := 0 #
-                    i := 10 #
+                    sum := 0
+                    i := 10
                     for ; i >= 5 {
-                        sum = sum + i #
+                        sum = sum + i
                         i--
                     }
-                } $""");
+                }""");
     }
 
     @FXML
     private void loadExampleArithmetic() {
         codeArea.setText("""
                 func main() {
-                    var a, b int #
-                    a = 5 #
+                    var a, b int
+                    a = 5
                     b = (a + 3) * 2
-                } $""");
+                }""");
     }
 
     @FXML
@@ -198,21 +195,32 @@ public class MainController {
                     for i := 0; i < 5; i++ {
                         var k int = 1
                     }
-                } $""");
+                }""");
+    }
+
+    // --- Ошибки (по одной каждого вида) ---
+
+    @FXML
+    private void loadExampleErrLex() {
+        codeArea.setText("""
+                func main() {
+                    x := 5 @ 2
+                }""");
     }
 
     @FXML
     private void loadExampleErrNoFunc() {
-        codeArea.setText("main() { x := 1 } $");
+        codeArea.setText("""
+                main() {
+                    x := 1
+                }""");
     }
 
     @FXML
     private void loadExampleErrNoHash() {
-        codeArea.setText("func main() { x := 1 y := 2 } $");
-    }
-
-    @FXML
-    private void loadExampleErrLex() {
-        codeArea.setText("func main() { x := 5 @ 2 } $");
+        codeArea.setText("""
+                func main() {
+                    y = 10
+                }""");
     }
 }
